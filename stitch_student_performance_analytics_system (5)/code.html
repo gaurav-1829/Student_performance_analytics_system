@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 6: Report Generation — Meridian Academic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#7C2D12',
+        'light-primary': '#00433D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C54',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCC3',
+        'light-on-secondary-container': '#4D2600',
+        'light-tertiary': '#5E2D1A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#360F01',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F8FAF8',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F8FAF8',
+        'light-surface-dim': '#D8DBD9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F2',
+        'light-surface-container': '#ECEEEC',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E1E3E1',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DBE5E2',
+        'light-on-surface-variant': '#3F4947',
+        'light-outline': '#6F7977',
+        'light-outline-variant': '#BEC9C6',
+        'light-inverse-surface': '#2E3130',
+        'light-inverse-on-surface': '#EFF1EF',
+        'light-inverse-primary': '#90D3C8',
+        'dark-primary': '#90D3C8',
+        'dark-on-primary': '#003732',
+        'dark-primary-container': '#0F5C54',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#6E3900',
+        'dark-on-secondary-container': '#FFDCC3',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#512310',
+        'dark-tertiary-container': '#6D3824',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E1',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E1',
+        'dark-surface-variant': '#3F4947',
+        'dark-on-surface-variant': '#BEC9C6',
+        'dark-outline': '#899390',
+        'dark-outline-variant': '#3F4947',
+        'dark-inverse-surface': '#E1E3E1',
+        'dark-inverse-on-surface': '#2E3130',
+        'dark-inverse-primary': '#226960',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Horizontal Module Bar (Identical Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-page-margin">
+        <div class="flex items-center justify-between gap-gutter-lg py-gutter-md">
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Meridian Academic</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Student Analytics</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <div class="flex items-center gap-gutter-sm">
+              <label for="cohort-select" class="sr-only">Institution cohort</label>
+              <select id="cohort-select" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md py-gutter-sm pl-gutter-md pr-8 focus:border-light-primary focus:ring-light-primary">
+                <option value="all">Fall 2026 · All Cohorts</option>
+                <option value="university">University &amp; College</option>
+                <option value="k12">High School / K–12</option>
+              </select>
+            </div>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Export Report</span>
+            </button>
+          </div>
+        </div>
+
+        <nav aria-label="Academic modules" class="flex items-center gap-gutter-sm overflow-x-auto -mb-px">
+          <a href="#dashboard" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-md border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#data-management" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-md border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Data Management</span>
+          </a>
+          <a href="#performance-analysis" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-md border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">query_stats</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Performance Analysis</span>
+          </a>
+          <a href="#prediction" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-md border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_graph</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Prediction</span>
+          </a>
+          <a href="#at-risk" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-md border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">At-Risk Students</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">64</span>
+            </span>
+          </a>
+          <a href="#reports" aria-current="page" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-md border-b-2 border-light-primary text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">summarize</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-page-margin py-section flex flex-col gap-section">
+      <!-- Page Header + CSV/PDF Export Actions -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+            Report Generation
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Generate individual student, class performance, and subject-wise reports with analytical charts in CSV or PDF format.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Download CSV</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Download PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Report Type Selector & Scope Bar -->
+      <section aria-label="Report configuration" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div role="tablist" aria-label="Report type" class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+          <button type="button" data-report="individual" aria-selected="true" class="report-tab px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm font-label text-label-md">Individual Student</button>
+          <button type="button" data-report="class" aria-selected="false" class="report-tab px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">Class Performance</button>
+          <button type="button" data-report="subject" aria-selected="false" class="report-tab px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">Subject-wise</button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <label for="report-target" class="font-label text-label-md text-light-on-surface-variant">Target:</label>
+          <select id="report-target" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-sm text-light-on-surface py-gutter-xs pl-gutter-md pr-8 focus:border-light-primary focus:ring-light-primary">
+            <option>Elena Rostova (CS-2048)</option>
+            <option>B.Sc. Computer Science — Cohort</option>
+            <option>Data Structures &amp; Algorithms</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Live Report Preview Surface -->
+      <section aria-label="Analytical report preview" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+        <!-- Report Document Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Fall 2026 Academic Report</span>
+            <h2 id="report-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              Individual Student Report — Elena Rostova (CS-2048)
+            </h2>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Standing: Distinction</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Ref: RPT-2026-1207</span>
+          </div>
+        </header>
+
+        <!-- Analytical Charts Row inside Report -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Marks vs. Class Average by Subject</h3>
+            <svg viewBox="0 0 600 190" class="w-full h-auto" role="img" aria-label="Analytical bar chart comparing student marks against class average">
+              <line x1="40" y1="20" x2="580" y2="20" stroke="#E1E3E1" stroke-width="1"></line>
+              <line x1="40" y1="70" x2="580" y2="70" stroke="#E1E3E1" stroke-width="1"></line>
+              <line x1="40" y1="120" x2="580" y2="120" stroke="#E1E3E1" stroke-width="1"></line>
+              <line x1="40" y1="160" x2="580" y2="160" stroke="#BEC9C6" stroke-width="1"></line>
+
+              <text x="32" y="24" text-anchor="end" fill="#3F4947" font-family="Geist Mono, monospace" font-size="11">100</text>
+              <text x="32" y="74" text-anchor="end" fill="#3F4947" font-family="Geist Mono, monospace" font-size="11">70</text>
+              <text x="32" y="124" text-anchor="end" fill="#3F4947" font-family="Geist Mono, monospace" font-size="11">40</text>
+
+              <!-- Data Structures: 91 vs 82 -->
+              <rect x="76" y="34" width="24" height="126" rx="4" fill="#00433D"></rect>
+              <rect x="104" y="48" width="24" height="112" rx="4" fill="#BEC9C6"></rect>
+              <text x="102" y="180" text-anchor="middle" fill="#3F4947" font-family="Geist, sans-serif" font-size="11">Data Struct</text>
+
+              <!-- Calculus: 84 vs 76 -->
+              <rect x="196" y="45" width="24" height="115" rx="4" fill="#00433D"></rect>
+              <rect x="224" y="57" width="24" height="103" rx="4" fill="#BEC9C6"></rect>
+              <text x="222" y="180" text-anchor="middle" fill="#3F4947" font-family="Geist, sans-serif" font-size="11">Calculus</text>
+
+              <!-- Systems: 88 vs 79 -->
+              <rect x="316" y="39" width="24" height="121" rx="4" fill="#00433D"></rect>
+              <rect x="344" y="52" width="24" height="108" rx="4" fill="#BEC9C6"></rect>
+              <text x="342" y="180" text-anchor="middle" fill="#3F4947" font-family="Geist, sans-serif" font-size="11">Systems</text>
+
+              <!-- Ethics: 92 vs 81 -->
+              <rect x="436" y="32" width="24" height="128" rx="4" fill="#00433D"></rect>
+              <rect x="464" y="49" width="24" height="111" rx="4" fill="#BEC9C6"></rect>
+              <text x="462" y="180" text-anchor="middle" fill="#3F4947" font-family="Geist, sans-serif" font-size="11">Ethics</text>
+            </svg>
+          </div>
+
+          <!-- Summary Stats Grid -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-lg rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Overall Marks</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">89.0%</span>
+            </div>
+            <div class="p-gutter-lg rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Attendance</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">94.5%</span>
+            </div>
+            <div class="p-gutter-lg rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Cohort Rank</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums">14 / 342</span>
+            </div>
+            <div class="p-gutter-lg rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Predicted Final</span>
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-success tabular-nums">88.4%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Detail Table -->
+        <div class="w-full overflow-x-auto border border-light-outline-variant rounded">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Subject</span></th>
+                <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right"><span data-design-text-token="label-md" class="font-label text-label-md">Internal</span></th>
+                <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right"><span data-design-text-token="label-md" class="font-label text-label-md">Midterm</span></th>
+                <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right"><span data-design-text-token="label-md" class="font-label text-label-md">Class Avg</span></th>
+                <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant text-right"><span data-design-text-token="label-md" class="font-label text-label-md">Attendance</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Data Structures &amp; Algorithms</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md">92.0%</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md">90.5%</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">82.4%</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md">96.0%</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Applied Calculus &amp; Linear Algebra</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md">85.0%</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md">83.5%</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">75.8%</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md">92.0%</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Operating Systems</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md">89.0%</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md">87.5%</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">79.2%</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right tabular-nums"><span data-design-text-token="mono-md" class="font-mono text-mono-md">94.5%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const reportTabs = document.querySelectorAll('.report-tab');
+      const reportTitle = document.getElementById('report-title');
+      const titles = {
+        individual: 'Individual Student Report — Elena Rostova (CS-2048)',
+        class: 'Class Performance Report — B.Sc. Computer Science (342 Students)',
+        subject: 'Subject-wise Report — Data Structures & Algorithms'
+      };
+
+      reportTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const type = tab.getAttribute('data-report');
+          reportTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              t.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+              t.classList.remove('text-light-on-surface-variant');
+            } else {
+              t.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'shadow-sm');
+              t.classList.add('text-light-on-surface-variant');
+            }
+          });
+          if (reportTitle && titles[type]) {
+            reportTitle.textContent = titles[type];
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
